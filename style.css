@@ -1,0 +1,373 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { background-color: #000; font-family: sans-serif; }
+
+/* Banner Hero */
+.hero {
+    width: 100%;
+    height: 60vh;
+    background-image: url("PICTURE/fotbar ndx aka.png");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Layer Hitam dengan sudut tumpul */
+.black-section {
+    position: relative;
+    background-color: #000000;
+    width: 100%;
+    min-height: 200px;
+    margin-top: -50px; /* Menarik layer hitam naik menindih banner */
+    
+    /* Membuat sudut tumpul hanya di kiri dan kanan atas */
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    
+    z-index: 2; /* Layer hitam di tengah */
+}
+
+/* Mengatur posisi Logo agar turun sedikit */
+.logo-wrapper {
+    display: flex;
+    justify-content: center;
+    padding-top: 20px; /* Jarak logo dari batas atas section hitam */
+}
+
+.logo-ndx {
+    width: 160px;
+    
+     transition: 0.3s ease;
+}
+
+.logo-ndx:hover{
+    transform: scale(1.1);
+    
+}
+
+@media (max-width:768px) {
+    .black-section {
+        background:rgb(0, 0, 0) ;
+        min-height: 400px;
+    }
+
+    .logo-ndx {
+        width: 400px;
+
+    }
+    
+}
+
+
+/* Layer Abu-abu di bawah Hitam */
+.pengenalan {
+    background-color: #2e2e2e;
+    padding:30px;
+    overflow:hidden;
+    
+}
+
+.fotbar-ndx {
+    float: left;
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 30px;
+    margin-right :30px;
+    margin-bottom : 20px;
+    z-index : 2; 
+    transition: 0.3s ease;
+
+
+    
+}
+
+.fotbar-ndx:hover{
+    transform: scale(1.1);
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+}
+
+.penjelasan {
+    color:  white;
+    font-size : 16px;
+    line-height: 1.6;
+    margin-top: 0;
+}
+
+
+/* fobar mas nanada dan pjr */
+
+@media (max-width:768px) {
+
+    .fotbar-ndx {
+        display: flex;
+        justify-content: center;
+        width: 300px;
+        height: 300px;
+        float:none;
+        margin: 0 auto 20px auto;
+    }
+
+    .penjelasan {
+        font-size:24px;
+        font-family: 'Times New Roman', Times, serif;
+
+    }
+    
+}
+
+/* LAGU POPULER NDX AKA */
+
+.lagu-populer {
+    display: flex;
+    justify-content: center; /* 2. Horizontal: Mengatur posisi kiri-kanan (center) */
+    align-items: center; /* 3. Vertikal: Mengatur posisi atas-bawah (center) */
+    height: 100px; /* 4. Berikan tinggi yang cukup supaya ada ruang untuk vertikal */
+    background-color: rgb(154, 154, 154);
+
+}
+
+.text-lagu {
+    margin:0; /* Hapus margin bawaan h1 agar tidak menggeser posisi tengah */
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.glow {
+     
+ box-shadow: 0px 0px 20px 5px  rgb(154, 154, 154);
+
+}
+
+
+
+
+/* lagu lagu populer ndx aka */
+
+
+
+
+
+
+.top-songs {
+    display: grid;
+    /* Grid 3 kolom di laptop, otomatis jadi 2 di tablet, jadi 1 di HP */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.song-card {
+    background: #252525; /* Warna abu-abu gelap agar "mahal" */
+    padding: 20px;
+    border-radius: 25px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid #333;
+}
+
+.song-card:hover {
+    background: #333;
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.song-img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Sesuai permintaanmu (kotak 1:1) */
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.song-title {
+    color: white;
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.song-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.icon {
+    width: 30px;
+    transition: 0.3s;
+}
+
+.icon:hover {
+    transform: scale(1.2);
+}
+
+
+
+
+
+
+
+
+
+
+
+.top-songs {
+    display: flex;
+    flex-wrap: wrap;        /* Biar kartu turun ke bawah kalau tidak muat */
+    justify-content: center; /* INI KUNCINYA: Semua kartu akan otomatis ke tengah */
+    gap: 30px;
+    padding: 40px;
+}
+
+.song-card {
+    /* Atur lebar kartu agar tidak terlalu lebar */
+    width: 300px; 
+    /* ... sisa kode kamu tetap sama ... */
+}
+
+
+
+
+
+
+/* Di layar yang lebih kecil dari 900px (Tablet/HP), jadi 2 kolom saja */
+@media (max-width: 900px) {
+    .top-songs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Di layar HP (kurang dari 600px), jadi 1 kolom saja */
+@media (max-width: 768px) {
+    .top-songs {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
+/* LAGU TERBARU NDX AKA */
+
+
+.lagu-terbaru {
+    display: flex;
+    justify-content: center; /* 2. Horizontal: Mengatur posisi kiri-kanan (center) */
+    align-items: center; /* 3. Vertikal: Mengatur posisi atas-bawah (center) */
+    height: 100px; /* 4. Berikan tinggi yang cukup supaya ada ruang untuk vertikal */
+    background-color: rgb(154, 154, 154);
+
+}
+
+.lagu-baru {
+    margin:0; /* Hapus margin bawaan h1 agar tidak menggeser posisi tengah */
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.socmed-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.ajakan {
+    color: #ccc;
+    margin: 20px auto 40px;
+    max-width: 600px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.socmed-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.socmed-card {
+    text-decoration: none; /* Hilangin garis bawah link */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50px; /* Bentuk kapsul */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-width: 280px;
+}
+
+
+
+
+
+
+
+/* Efek Warna Khusus youtube */
+.socmed-card.yt:hover {
+    border-color: #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+    transform: scale(1.1);
+}
+
+/* Efek Warna Khusus TikTok */
+.socmed-card.tt:hover {
+    border-color: #00f2ea;
+    box-shadow: 0 0 20px rgba(0, 242, 234, 0.4);
+    transform: scale(1.1);
+}
+
+/*efek warna khusus instagram*/
+.socmed-card.ig:hover {
+    border-color: #ff0051;
+    box-shadow: 0 0 20px rgb(222, 0, 59);
+    transform: scale(1.1);
+}
+
+/* efek warna khusus spotify */
+
+.socmed-card.sp:hover {
+    border-color: #349b00;
+    box-shadow: 0 0 20px rgba(10, 155, 0, 0.67);
+    transform: scale(1.1);
+}
+
+
+
+
+
+
+
+.socmed-icon {
+   width: 30px;
+}
+
+.socmed-info h3 {
+    color: white;
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.socmed-info p {
+    color: #ffea00; /* Warna kuning biar senada */
+    margin: 5px 0 0 0;
+    font-weight: bold;
+}
